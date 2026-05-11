@@ -1,0 +1,13 @@
+<view class="topbar glass">
+  <view class="tb-left">
+    <view class="tb-btn" wx:if="{{showBack}}" bindtap="onBack">
+      <icon name="{{backIcon}}" size="44" color="#007AFF"/>
+    </view>
+  </view>
+  <text class="tb-title">{{title}}</text>
+  <view class="tb-right">
+    <view class="tb-btn" wx:if="{{showAction}}" bindtap="onAction">
+      <icon name="{{actionIcon}}" size="44" color="#007AFF"/>
+    </view>
+  </view>
+</view>

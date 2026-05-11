@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "topbar": "/components/topbar/topbar",
+    "icon": "/components/icon/icon"
+  },
+  "navigationBarTitleText": "资料中心",
+  "navigationStyle": "custom"
+}

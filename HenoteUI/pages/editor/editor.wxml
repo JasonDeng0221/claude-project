@@ -1,0 +1,30 @@
+<!--editor.wxml - 极简编辑器-->
+<view class="editor-container">
+  <topbar title="{{noteTitle || '新建'}}" showBack="{{true}}" showAction="{{true}}" actionIcon="check" bindback="onBack" bindaction="onSave"/>
+
+  <!-- 编辑区域 -->
+  <view class="edit-main">
+    <!-- 标题 -->
+    <view class="title-area">
+      <input class="title-input" placeholder="输入标题..." value="{{noteTitle}}" bindinput="onTitleInput" />
+      <view class="title-footer">
+        <text class="type-tag {{noteType}}" bindtap="onSelectType">{{noteTypeLabel}}</text>
+        <text class="edit-date">{{currentDate}}</text>
+      </view>
+    </view>
+
+    <!-- 编辑器 -->
+    <view class="edit-body">
+      <editor
+        id="editor"
+        class="rich-editor"
+        placeholder="开始记录..."
+        show-img-size
+        show-img-toolbar
+        show-img-resize
+        bindstatuschange="onStatusChange"
+        bindready="onEditorReady">
+      </editor>
+    </view>
+  </view>
+</view>

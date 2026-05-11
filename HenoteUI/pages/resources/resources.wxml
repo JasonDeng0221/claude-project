@@ -1,0 +1,72 @@
+<!--resources.wxml - 极简资料中心-->
+<view class="res-container">
+  <topbar title="资料中心" showBack="{{true}}" showAction="{{false}}" bindback="onBack"/>
+
+  <!-- 搜索 -->
+  <view class="search-bar glass-dark">
+    <text class="search-icon">🔍</text>
+    <input class="search-input" placeholder="搜索资料..." value="{{searchText}}" bindinput="onSearch" />
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="cat-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="cat-list">
+      <view class="cat-item {{currentCategory === c ? 'active' : ''}}"
+            wx:for="{{categories}}" wx:key="*this" wx:for-item="c"
+            bindtap="onCategoryChange" data-category="{{c}}">{{c === 'all' ? '全部' : c}}</view>
+    </view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <scroll-view class="res-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="res-section" wx:if="{{currentCategory === 'all'}}">
+      <text class="section-label">🔥 热门推荐</text>
+      <view class="res-list">
+        <view class="res-card glass" wx:for="{{hotResources}}" wx:key="id" bindtap="onResourceTap" data-id="{{item.id}}">
+          <view class="res-cover">
+            <text>{{item.icon}}</text>
+          </view>
+          <view class="res-info">
+            <text class="res-title">{{item.title}}</text>
+            <text class="res-desc">{{item.description}}</text>
+            <text class="res-meta">{{item.size}} · {{item.downloads}}次下载</text>
+          </view>
+          <view class="res-dl" catchtap="onDownload" data-id="{{item.id}}">
+            <text>下载</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="res-section">
+      <text class="section-label">📚 {{categoryName}}</text>
+      <view class="res-list">
+        <view class="res-card glass" wx:for="{{resources}}" wx:key="id" bindtap="onResourceTap" data-id="{{item.id}}">
+          <view class="res-cover">
+            <text>{{item.icon}}</text>
+          </view>
+          <view class="res-info">
+            <text class="res-title">{{item.title}}</text>
+            <text class="res-desc">{{item.description}}</text>
+            <text class="res-meta">{{item.size}} · {{item.downloads}}次下载</text>
+          </view>
+          <view class="res-dl" catchtap="onDownload" data-id="{{item.id}}">
+            <text>下载</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+
+  <!-- 下载弹窗 -->
+  <view class="dl-modal {{showDownloadModal ? 'show' : ''}}">
+    <view class="dl-content">
+      <text class="dl-title">正在下载</text>
+      <view class="dl-bar">
+        <view class="dl-fill" style="width: {{downloadProgress}}%"></view>
+      </view>
+      <text class="dl-text">{{downloadProgress}}%</text>
+    </view>
+  </view>
+</view>

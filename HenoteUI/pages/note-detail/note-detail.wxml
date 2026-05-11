@@ -1,0 +1,44 @@
+<!--note-detail.wxml--><view class="nd-container">
+  <view class="nd-topbar">
+    <view class="ndt-left">
+      <view class="ndt-btn" bindtap="onBack"><text>←</text></view>
+      <view class="ndt-btn" bindtap="onToggleSidebar"><text>☰</text></view>
+    </view>
+    <text class="ndt-title">{{note.title}}</text>
+    <view class="ndt-right">
+      <view class="ndt-btn" bindtap="onEdit"><text>✏️</text></view>
+      <view class="ndt-btn" bindtap="onMore"><text>⋯</text></view>
+    </view>
+  </view>
+
+  <view class="nd-outline {{sidebarVisible ? 'show' : ''}}">
+    <view class="ndo-header"><text class="ndo-title">大纲</text></view>
+    <scroll-view scroll-y class="ndo-list">
+      <view class="ndo-item {{currentSection === index ? 'on' : ''}}" wx:for="{{outline}}" wx:key="index" bindtap="onSectionTap" data-index="{{index}}">
+        <view class="ndo-dot"></view><text class="ndo-text">{{item}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <scroll-view class="nd-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="nd-content">
+      <view class="nd-date-row">
+        <text class="nd-date">{{note.date}}</text>
+        <text class="nd-tag {{note.type}}">{{note.typeLabel}}</text>
+      </view>
+      <view class="nd-section" wx:for="{{note.sections}}" wx:key="id">
+        <text class="nd-section-title">{{item.title}}</text>
+        <text class="nd-section-text">{{item.content}}</text>
+        <view wx:if="{{item.mistake}}" class="nd-mistake">
+          <text class="nd-box-label danger">✕ 错误解答</text>
+          <text class="nd-box-text">{{item.mistake}}</text>
+        </view>
+        <view wx:if="{{item.correct}}" class="nd-correct">
+          <text class="nd-box-label success">✓ 正确解答</text>
+          <text class="nd-box-text">{{item.correct}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="safe-area-bottom"></view>
+  </scroll-view>
+</view>

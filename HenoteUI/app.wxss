@@ -1,0 +1,262 @@
+/**app.wxss - HEnote 全局样式 - iOS 液态玻璃设计系统**/
+
+/* ========================================
+   Design Tokens
+   ======================================== */
+
+page {
+  /* ---- 色彩 ---- */
+  --color-bg:              #F5F5FA;
+  --color-surface:         rgba(255, 255, 255, 0.72);
+  --color-surface-elevated: rgba(255, 255, 255, 0.88);
+  --color-primary:         #007AFF;
+  --color-danger:          #FF3B30;
+  --color-success:         #34C759;
+  --color-warning:         #FF9500;
+  --color-text:            #1C1C1E;
+  --color-text-secondary:  #8E8E93;
+  --color-text-tertiary:   #C7C7CC;
+  --color-separator:       rgba(60, 60, 67, 0.08);
+
+  /* ---- 圆角层级 ---- */
+  --radius-sm:  8rpx;
+  --radius-md:  14rpx;
+  --radius-lg:  20rpx;
+  --radius-xl:  28rpx;
+  --radius-full: 9999rpx;
+
+  /* ---- 间距层级 ---- */
+  --space-xs:  4rpx;
+  --space-sm:  8rpx;
+  --space-md:  16rpx;
+  --space-lg:  24rpx;
+  --space-xl:  32rpx;
+  --space-2xl: 48rpx;
+
+  /* ---- 阴影 ---- */
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md:  0 8px 32px rgba(0, 0, 0, 0.08);
+  --shadow-lg:  0 16px 48px rgba(0, 0, 0, 0.10);
+
+  /* ---- 字体层级 ---- */
+  --text-caption:  20rpx;
+  --text-body:     24rpx;
+  --text-base:     28rpx;
+  --text-subtitle: 32rpx;
+  --text-title:    36rpx;
+  --text-hero:     44rpx;
+
+  /* ---- 动效 ---- */
+  --ease-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- 兼容别名（旧页面渐进迁移）---- */
+  --bg: var(--color-bg);
+  --text: var(--color-text);
+  --text-main: var(--color-text);
+  --text-secondary: var(--color-text-secondary);
+  --text-tertiary: var(--color-text-tertiary);
+  --primary: var(--color-primary);
+  --primary-color: var(--color-primary);
+  --danger: var(--color-danger);
+  --success: var(--color-success);
+  --border-color: var(--color-separator);
+  --divider: var(--color-separator);
+  --separator: var(--color-separator);
+  --card-bg: var(--color-surface);
+  --card-border: rgba(255, 255, 255, 0.55);
+  --card-gap: var(--space-xl);
+  --line-height-base: 1.6;
+
+  /* 基础样式 */
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: var(--line-height-base);
+}
+
+/* ========================================
+   暗色模式（预埋，后续启用）
+   ======================================== */
+page.dark {
+  --color-bg:              #000000;
+  --color-surface:         rgba(30, 30, 32, 0.72);
+  --color-surface-elevated: rgba(30, 30, 32, 0.88);
+  --color-text:            #F5F5F7;
+  --color-text-secondary:  #98989D;
+  --color-text-tertiary:   #636366;
+  --color-separator:       rgba(84, 84, 88, 0.28);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md:  0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-lg:  0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+/* ========================================
+   玻璃态体系
+   ======================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-emphasized {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(60px) saturate(200%);
+  -webkit-backdrop-filter: blur(60px) saturate(200%);
+  border: 0.5px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.glass-active {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.58) 100%);
+  backdrop-filter: blur(60px) saturate(220%);
+  -webkit-backdrop-filter: blur(60px) saturate(220%);
+  border: 0.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 20px rgba(0, 122, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.glass-dark {
+  background: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(30px) saturate(150%);
+  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  border: 0.5px solid rgba(255, 255, 255, 0.4);
+}
+
+/* ========================================
+   通用工具类
+   ======================================== */
+
+.text-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-ellipsis-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-ellipsis-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flex-row { display: flex; flex-direction: row; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-1 { flex: 1; }
+
+.safe-area-bottom {
+  height: env(safe-area-inset-bottom);
+  min-height: 20rpx;
+}
+
+/* ========================================
+   交互
+   ======================================== */
+
+.hover-scale {
+  transition: transform 0.25s var(--ease-out);
+}
+
+.hover-scale:active {
+  transform: scale(0.97);
+}
+
+/* 按钮最小触控区域 */
+button, .nav-btn, .menu-item, .tab-item, .action-btn, .download-btn {
+  min-width: 88rpx;
+  min-height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   iOS 风格按钮
+   ======================================== */
+
+.btn-ios {
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-base);
+  font-weight: 500;
+  text-align: center;
+  transition: all 0.2s var(--ease-out);
+}
+
+.btn-ios:active {
+  opacity: 0.85;
+  transform: scale(0.98);
+}
+
+.btn-ios-secondary {
+  background: rgba(0, 122, 255, 0.12);
+  color: var(--color-primary);
+}
+
+.input-ios {
+  padding: 20rpx var(--space-lg);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.input-ios::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+/* ========================================
+   全局文本
+   ======================================== */
+text, view, input, button, textarea {
+  font-size: var(--text-base);
+  line-height: var(--line-height-base);
+}
+
+/* ========================================
+   公共空状态
+   ======================================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2xl) var(--space-xl);
+}
+
+.empty-state-icon {
+  width: 96rpx;
+  height: 96rpx;
+  margin-bottom: var(--space-lg);
+  opacity: 0.3;
+}
+
+.empty-state-text {
+  font-size: var(--text-body);
+  color: var(--color-text-tertiary);
+}
+
+/* ========================================
+   公共分隔线
+   ======================================== */
+.separator {
+  height: 0.5px;
+  background: var(--color-separator);
+}

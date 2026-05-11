@@ -1,0 +1,58 @@
+/**logs.wxss**/
+
+page {
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+.logs-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+.logs-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 0.5px solid var(--color-separator);
+}
+
+.tb-title {
+  font-size: var(--text-subtitle);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.logs-body {
+  flex: 1;
+  padding: var(--space-lg) var(--space-xl);
+}
+
+.log-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  gap: var(--space-md);
+  border-bottom: 0.5px solid var(--color-separator);
+}
+
+.log-item:last-child { border-bottom: none; }
+
+.log-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  background: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.log-text {
+  font-size: var(--text-body);
+  color: var(--color-text-secondary);
+}

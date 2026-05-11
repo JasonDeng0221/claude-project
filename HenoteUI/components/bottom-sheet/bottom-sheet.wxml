@@ -1,0 +1,8 @@
+<view class="bs-mask {{visible ? 'show' : ''}}" bindtap="onMaskTap">
+  <view class="bs-panel glass-emphasized {{visible ? 'show' : ''}}" catchtap="stopPropagation">
+    <view class="bs-handle"></view>
+    <text class="bs-title" wx:if="{{title}}">{{title}}</text>
+    <slot></slot>
+    <view class="bs-cancel" wx:if="{{showCancel}}" bindtap="onCancel">取消</view>
+  </view>
+</view>

@@ -1,0 +1,1 @@
+一路绿灯：claude --dangerously-skip-permissions

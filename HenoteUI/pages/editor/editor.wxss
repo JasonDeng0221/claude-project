@@ -1,0 +1,65 @@
+.editor-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.edit-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.title-area {
+  padding: var(--space-xl) 40rpx var(--space-lg);
+}
+
+.title-input {
+  font-size: var(--text-hero);
+  font-weight: 700;
+  color: var(--color-text);
+  width: 100%;
+}
+
+.title-input::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.title-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.type-tag {
+  font-size: var(--text-caption);
+  padding: 6rpx var(--space-md);
+  border-radius: var(--radius-md);
+  background: rgba(0, 122, 255, 0.08);
+  color: var(--color-primary);
+}
+
+.type-tag.mistakes {
+  background: rgba(255, 59, 48, 0.08);
+  color: var(--color-danger);
+}
+
+.edit-date {
+  font-size: var(--text-caption);
+  color: var(--color-text-tertiary);
+}
+
+.edit-body {
+  flex: 1;
+  padding: 0 40rpx;
+}
+
+.rich-editor {
+  min-height: 400rpx;
+  font-size: var(--text-base);
+  color: var(--color-text);
+  line-height: 1.8;
+  padding: 0;
+}

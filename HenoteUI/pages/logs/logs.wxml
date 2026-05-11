@@ -1,0 +1,17 @@
+<!--logs.wxml - 启动日志-->
+<view class="logs-container">
+  <view class="logs-topbar">
+    <text class="tb-title">启动日志</text>
+  </view>
+
+  <scroll-view class="logs-body" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="log-item" wx:for="{{logs}}" wx:key="timeStamp" wx:for-item="log">
+      <view class="log-dot"></view>
+      <text class="log-text">{{log.date}}</text>
+    </view>
+
+    <view class="empty-state" wx:if="{{logs.length === 0}}">
+      <text class="empty-text">暂无启动记录</text>
+    </view>
+  </scroll-view>
+</view>

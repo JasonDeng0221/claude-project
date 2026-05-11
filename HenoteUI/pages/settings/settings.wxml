@@ -1,0 +1,97 @@
+<!--settings.wxml - 极简设置-->
+<view class="set-container">
+  <topbar title="设置" showBack="{{true}}" showAction="{{false}}" bindback="onBack"/>
+
+  <view class="set-body">
+    <!-- 外观 -->
+    <text class="set-section-title">外观</text>
+    <view class="set-card glass">
+      <view class="set-item">
+        <text class="set-label">深色模式</text>
+        <switch checked="{{isDarkMode}}" bindchange="onToggleDarkMode" color="#007AFF" />
+      </view>
+      <view class="set-div"></view>
+      <view class="set-item">
+        <text class="set-label">字体大小</text>
+        <view class="font-control">
+          <view class="font-btn" bindtap="onFontSizeChange" data-type="decrease">−</view>
+          <text class="font-text">{{fontSize}}</text>
+          <view class="font-btn" bindtap="onFontSizeChange" data-type="increase">+</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 编辑器 -->
+    <text class="set-section-title">编辑器</text>
+    <view class="set-card glass">
+      <view class="set-item">
+        <text class="set-label">自动保存</text>
+        <switch checked="{{autoSave}}" bindchange="onToggleAutoSave" color="#007AFF" />
+      </view>
+      <view class="set-div"></view>
+      <view class="set-item" bindtap="onSelectDefaultType">
+        <text class="set-label">默认类型</text>
+        <text class="set-value">{{defaultType}} ›</text>
+      </view>
+    </view>
+
+    <!-- 同步 -->
+    <text class="set-section-title">同步</text>
+    <view class="set-card glass">
+      <view class="set-item">
+        <text class="set-label">云端同步</text>
+        <switch checked="{{cloudSync}}" bindchange="onToggleCloudSync" color="#007AFF" />
+      </view>
+      <view class="set-div"></view>
+      <view class="set-item" bindtap="onSyncNow">
+        <text class="set-label">立即同步</text>
+        <text class="set-value sync">已同步</text>
+      </view>
+      <view class="set-div"></view>
+      <view class="set-item" bindtap="onBackup">
+        <text class="set-label">备份数据</text>
+        <text class="set-value">›</text>
+      </view>
+    </view>
+
+    <!-- 通知 -->
+    <text class="set-section-title">通知</text>
+    <view class="set-card glass">
+      <view class="set-item">
+        <text class="set-label">学习提醒</text>
+        <switch checked="{{studyReminder}}" bindchange="onToggleReminder" color="#007AFF" />
+      </view>
+      <view class="set-div"></view>
+      <view class="set-item" bindtap="onSetReminderTime">
+        <text class="set-label">提醒时间</text>
+        <text class="set-value">{{reminderTime}} ›</text>
+      </view>
+    </view>
+
+    <!-- 其他 -->
+    <text class="set-section-title">其他</text>
+    <view class="set-card glass">
+      <view class="set-item" bindtap="onClearCache">
+        <text class="set-label">清除缓存</text>
+        <text class="set-value">{{cacheSize}}</text>
+      </view>
+      <view class="set-div"></view>
+      <view class="set-item" bindtap="onFeedback">
+        <text class="set-label">意见反馈</text>
+        <text class="set-value">›</text>
+      </view>
+      <view class="set-div"></view>
+      <view class="set-item" bindtap="onAbout">
+        <text class="set-label">关于</text>
+        <text class="set-value">v1.0.0</text>
+      </view>
+    </view>
+
+    <!-- 退出 -->
+    <view class="logout-area">
+      <view class="logout-btn" bindtap="onLogout">
+        <text>退出登录</text>
+      </view>
+    </view>
+  </view>
+</view>

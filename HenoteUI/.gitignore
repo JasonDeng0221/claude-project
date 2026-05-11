@@ -1,0 +1,24 @@
+# WeChat Mini Program
+.wechat-ide/
+*.wxss.map
+*.wxml.map
+*.js.map
+
+# Dependencies
+node_modules/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Project config (contains local paths / settings)
+project.private.config.json
+
+# Claude
+.claude/

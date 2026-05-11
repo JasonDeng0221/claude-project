@@ -1,0 +1,27 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/editor/editor",
+    "pages/note-detail/note-detail",
+    "pages/resources/resources",
+    "pages/folder/folder",
+    "pages/profile/profile",
+    "pages/settings/settings",
+    "pages/logs/logs",
+    "components/icon/icon.json",
+    "components/icon/icon.wxss",
+    "components/icon/icon"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "HEnote",
+    "navigationBarBackgroundColor": "#F5F5FA",
+    "navigationStyle": "custom",
+    "backgroundColor": "#F5F5FA",
+    "pageOrientation": "auto"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

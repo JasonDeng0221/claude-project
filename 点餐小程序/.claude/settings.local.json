@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "Bash(dir \"C:\\\\Users\\\\35762\\\\.claude\\\\plugins\\\\cache\" /b)",
+      "Bash(dir \"C:\\\\Users\\\\35762\\\\.claude\\\\plugins\\\\marketplaces\" /b)",
+      "Read(//c/Users/35762/.claude/skills/**)",
+      "Read(//c/Users/35762/.claude/projects/**)",
+      "Read(//c/Users/35762/.claude/plugins/cache/**)",
+      "Read(//c/Users/35762/.claude/plugins/**)"
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 var(--space-sm);
+  border-bottom: 0.5px solid var(--color-separator);
+  flex-shrink: 0;
+}
+
+.tb-left, .tb-right {
+  width: 88rpx;
+  display: flex;
+  align-items: center;
+}
+
+.tb-right {
+  justify-content: flex-end;
+}
+
+.tb-title {
+  flex: 1;
+  text-align: center;
+  font-size: var(--text-subtitle);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.tb-btn {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tb-btn:active {
+  background: rgba(0, 0, 0, 0.04);
+}

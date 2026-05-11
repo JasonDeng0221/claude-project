@@ -1,0 +1,341 @@
+<view class="page-container">
+
+  <!-- ==================== 侧边栏 ==================== -->
+  <view class="sidebar glass-emphasized">
+    <!-- 导航模式 -->
+    <block wx:if="{{sidebarMode === 'nav'}}">
+      <view class="sb-user" bindtap="onProfile">
+        <image class="sb-avatar" src="{{userInfo.avatarUrl || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+        <text class="sb-name">{{userInfo.nickName || 'Henote'}}</text>
+      </view>
+
+      <view class="sb-menu">
+        <view class="sb-item {{currentNav === 'mistakes' ? 'active' : ''}}" bindtap="onNavChange" data-nav="mistakes">
+          <image class="sb-icon" src="/assets/mistakes.png" mode="aspectFit"></image>
+          <text class="sb-text">错题本</text>
+          <view class="sb-badge" wx:if="{{notesCount.mistakes > 0}}">{{notesCount.mistakes}}</view>
+        </view>
+
+        <view class="sb-item {{currentNav === 'resources' ? 'active' : ''}}" bindtap="onNavChange" data-nav="resources">
+          <image class="sb-icon" src="/assets/resources.png" mode="aspectFit"></image>
+          <text class="sb-text">资料中心</text>
+        </view>
+
+        <view class="sb-group">
+          <view class="sb-item {{currentNav === 'files' ? 'active' : ''}}" bindtap="onToggleFilesMenu">
+            <image class="sb-icon" src="/assets/folder.png" mode="aspectFit"></image>
+            <text class="sb-text">文件</text>
+            <text class="sb-arrow {{filesExpanded ? 'on' : ''}}">›</text>
+          </view>
+          <view class="sb-sub {{filesExpanded ? 'open' : ''}}">
+            <view class="sb-sub-item" wx:for="{{folders}}" wx:key="id" bindtap="onFolderTap" data-id="{{item.id}}">
+              <image class="sb-sub-icon" src="/assets/folder.png" mode="aspectFit"></image>
+              <text class="sb-sub-text">{{item.name}}</text>
+            </view>
+            <view class="sb-sub-item add" bindtap="onAddFolder">
+              <image class="sb-sub-icon" src="/assets/add-folder.png" mode="aspectFit"></image>
+              <text class="sb-sub-text">新建文件夹</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="sb-item {{currentNav === 'trash' ? 'active' : ''}}" bindtap="onNavChange" data-nav="trash">
+          <image class="sb-icon" src="/assets/trash.png" mode="aspectFit"></image>
+          <text class="sb-text">废纸篓</text>
+          <view class="sb-badge trash" wx:if="{{trashCount > 0}}">{{trashCount}}</view>
+        </view>
+      </view>
+
+      <view class="sb-footer">
+        <view class="sb-f-item" bindtap="onSettings">
+          <image class="sb-f-icon" src="/assets/settings.png" mode="aspectFit"></image>
+        </view>
+        <!-- <view class="sb-f-item" bindtap="onProfile">
+          <image class="sb-f-icon" src="/assets/user.png" mode="aspectFit"></image>
+        </view> -->
+      </view>
+    </block>
+
+    <!-- 笔记内模式：侧边栏变为紧凑导航 -->
+    <block wx:if="{{sidebarMode === 'inline'}}">
+      <view class="sb-back" bindtap="onSidebarBackToNav">
+        <image class="sb-back-icon" src="/assets/back.png" mode="aspectFit"></image>
+        <text class="sb-back-text">返回</text>
+      </view>
+
+      <!-- 内联列表：显示可切换的笔记 -->
+      <view class="sb-inline-list" wx:if="{{inlinePage === 'notes'}}">
+        <text class="sb-inline-title">切换笔记</text>
+        <view class="sb-inline-item {{item.id === currentNote.id ? 'on' : ''}}"
+              wx:for="{{notes}}" wx:key="id" bindtap="onSwitchNote" data-id="{{item.id}}">
+          <text class="sb-inline-text">{{item.title}}</text>
+        </view>
+      </view>
+
+      <!-- 内联资料中心 -->
+      <view class="sb-inline-list" wx:if="{{inlinePage === 'resources'}}">
+        <text class="sb-inline-title">资料中心</text>
+        <view class="sb-inline-item" wx:for="{{exams}}" wx:key="name" bindtap="onInlineExamTap" data-name="{{item.name}}">
+          <text class="sb-inline-text {{selectedExam === item.name ? 'on' : ''}}">{{item.name}}</text>
+        </view>
+      </view>
+
+      <!-- 内联设置 -->
+      <view class="sb-inline-list" wx:if="{{inlinePage === 'settings'}}">
+        <text class="sb-inline-title">设置</text>
+        <view class="sb-inline-item">
+          <text class="sb-inline-text">深色模式</text>
+          <switch checked="{{isDarkMode}}" bindchange="onToggleDarkMode" color="#007AFF" style="transform: scale(0.7)"/>
+        </view>
+        <view class="sb-inline-item" bindtap="onInlineNav" data-target="settings">
+          <text class="sb-inline-text">全部设置</text>
+          <text class="sb-arrow">›</text>
+        </view>
+      </view>
+
+      <!-- 内联个人中心 -->
+      <view class="sb-inline-list" wx:if="{{inlinePage === 'profile'}}">
+        <text class="sb-inline-title">个人中心</text>
+        <view class="sb-inline-user">
+          <image class="sb-inline-avatar" src="{{userInfo.avatarUrl || '/assets/default-avatar.png'}}" mode="aspectFill"></image>
+          <text class="sb-inline-name">{{userInfo.nickName || 'Henote'}}</text>
+        </view>
+        <view class="sb-inline-item" bindtap="onInlineNav" data-target="profile">
+          <text class="sb-inline-text">查看完整资料</text>
+          <text class="sb-arrow">›</text>
+        </view>
+      </view>
+    </block>
+  </view>
+
+  <!-- ==================== 主内容区域 ==================== -->
+  <view class="main-area {{aiPanelVisible ? 'ai-open' : ''}}">
+
+    <!-- ===== 笔记详情模式 ===== -->
+    <block wx:if="{{currentNav === 'note-detail'}}">
+      <!-- 富文本工具栏 -->
+      <view class="doc-toolbar">
+        <view class="dt-left">
+          <view class="dt-btn" bindtap="onToggleAIPanel">
+            <icon name="ai" size="40" color="#1C1C1E"/>
+          </view>
+          <view class="dt-div"></view>
+          <view class="dt-btn" bindtap="onBackToList">
+            <icon name="back" size="40" color="#1C1C1E"/>
+          </view>
+        </view>
+
+        <scroll-view class="dt-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+          <view class="dt-tabs-inner">
+            <view class="dt-tab {{activeTab === index ? 'on' : ''}}"
+                  wx:for="{{tabs}}" wx:key="id" bindtap="onTabChange" data-index="{{index}}">
+              <text class="dt-tab-text">{{item.title}}</text>
+              <view class="dt-tab-close" catchtap="onTabClose" data-index="{{index}}">✕</view>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view class="dt-right">
+          <view class="dt-btn" bindtap="onBold"><text class="dt-icon">B</text></view>
+          <view class="dt-btn" bindtap="onItalic"><text class="dt-icon" style="font-style:italic">I</text></view>
+          <view class="dt-btn" bindtap="onUnderline"><text class="dt-icon" style="text-decoration:underline">U</text></view>
+          <view class="dt-div"></view>
+          <view class="dt-btn" bindtap="onInsertImage"><text class="dt-icon">🖼</text></view>
+          <view class="dt-btn" bindtap="onToggleHandwrite"><text class="dt-icon">✍</text></view>
+          <view class="dt-div"></view>
+          <view class="dt-btn" bindtap="onUndo"><text class="dt-icon">↩</text></view>
+          <view class="dt-btn" bindtap="onRedo"><text class="dt-icon">↪</text></view>
+          <view class="dt-div"></view>
+          <view class="dt-btn" bindtap="onMoreNote"><text class="dt-icon">⋯</text></view>
+        </view>
+      </view>
+
+      <!-- 笔记内容 -->
+      <scroll-view class="doc-body" scroll-y enhanced show-scrollbar="{{false}}">
+        <!-- 手写画布 -->
+        <canvas type="2d" id="noteCanvas" class="doc-canvas"
+                bindtouchstart="onCanvasTouchStart" bindtouchmove="onCanvasTouchMove" bindtouchend="onCanvasTouchEnd"
+                wx:if="{{handwriteMode}}">
+        </canvas>
+
+        <view class="doc-content">
+          <view class="doc-date-row">
+            <text class="doc-date">{{currentNote.date}}</text>
+            <text class="doc-type-tag {{currentNote.type}}">{{currentNote.typeLabel}}</text>
+          </view>
+
+          <view class="doc-section" wx:for="{{currentNote.sections}}" wx:key="id">
+            <view class="doc-section-title" contenteditable="true">{{item.title}}</view>
+            <view class="doc-section-body" contenteditable="true">{{item.content}}</view>
+
+            <view wx:if="{{item.mistake}}" class="doc-mistake">
+              <view class="doc-box-label danger">✕ 错误解答</view>
+              <text class="doc-box-text">{{item.mistake}}</text>
+            </view>
+
+            <view wx:if="{{item.correct}}" class="doc-correct">
+              <view class="doc-box-label success">✓ 正确解答</view>
+              <text class="doc-box-text">{{item.correct}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="safe-area-bottom"></view>
+      </scroll-view>
+    </block>
+
+    <!-- ===== 列表模式 ===== -->
+    <block wx:else>
+      <view class="list-header glass">
+        <text class="list-title">{{navTitle}}</text>
+        <view class="list-new-btn" bindtap="onShowAddMenu">
+          <text class="list-new-icon">+</text>
+          <text class="list-new-text">新建</text>
+        </view>
+      </view>
+
+      <scroll-view class="list-body" scroll-y enhanced show-scrollbar="{{false}}">
+        <!-- 错题本 / 文件内笔记 列表 -->
+        <view class="list-rows" wx:if="{{currentNav === 'mistakes' || (currentNav === 'files' && currentFolder)}}">
+          <view class="list-row" wx:for="{{currentNav === 'files' ? folderNotes : notes}}" wx:key="id"
+                bindtap="onNoteTap" data-id="{{item.id}}">
+            <image class="list-row-icon" src="{{item.type === 'mistakes' ? '/assets/mistakes.png' : '/assets/folder.png'}}" mode="aspectFit"></image>
+            <view class="list-row-info">
+              <text class="list-row-title">{{item.title}}</text>
+              <text class="list-row-desc">{{item.content}}</text>
+            </view>
+            <text class="list-row-date">{{item.date}}</text>
+            <text class="list-row-arrow">›</text>
+          </view>
+        </view>
+
+        <!-- 资料中心 -->
+        <view class="res-area" wx:if="{{currentNav === 'resources'}}">
+          <scroll-view class="res-cats" scroll-x enhanced show-scrollbar="{{false}}">
+            <view class="res-cat {{selectedExam === item.name ? 'on' : ''}}"
+                  wx:for="{{exams}}" wx:key="name" bindtap="onExamChange" data-name="{{item.name}}">
+              <text>{{item.name}}</text>
+            </view>
+          </scroll-view>
+          <view class="res-items">
+            <block wx:for="{{groupedResources}}" wx:key="year">
+              <text class="res-year">{{item.year}}</text>
+              <view class="list-row" wx:for="{{item.list}}" wx:key="id">
+                <view class="list-row-info flex-1">
+                  <text class="list-row-title">{{item.title}}</text>
+                </view>
+                <view class="res-action {{item.isDownloaded ? 'done' : ''}}"
+                      catchtap="{{item.isDownloaded ? 'onOpenResource' : 'onDownloadResource'}}"
+                      data-id="{{item.id}}">
+                  <text>{{item.isDownloaded ? '打开' : '下载'}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+        </view>
+
+        <!-- 文件 - 根目录：文件夹网格 -->
+        <view class="folder-area" wx:if="{{currentNav === 'files' && !currentFolder}}">
+          <view class="folder-grid">
+            <view class="folder-tile glass" wx:for="{{folders}}" wx:key="id" bindtap="onFolderTap" data-id="{{item.id}}">
+              <image class="folder-tile-icon" src="/assets/folder.png" mode="aspectFit"></image>
+              <text class="folder-tile-name">{{item.name}}</text>
+              <text class="folder-tile-count">{{item.count}}项</text>
+            </view>
+          </view>
+          <view class="folder-breadcrumb" wx:if="{{currentFolder}}">
+            <text class="fb-crumb" bindtap="onBreadcrumbRoot">文件</text>
+            <text class="fb-sep">/</text>
+            <text class="fb-crumb on">{{currentFolder.name}}</text>
+          </view>
+          <view class="empty-state" wx:if="{{folders.length === 0}}">
+            <image class="empty-icon" src="/assets/folder.png" mode="aspectFit"></image>
+            <text class="empty-text">暂无文件夹，点击 + 新建</text>
+          </view>
+        </view>
+
+        <!-- 废纸篓 -->
+        <view class="list-rows" wx:if="{{currentNav === 'trash'}}">
+          <view class="list-row" wx:for="{{trashItems}}" wx:key="id">
+            <image class="list-row-icon" src="/assets/trash.png" mode="aspectFit"></image>
+            <view class="list-row-info">
+              <text class="list-row-title">{{item.title}}</text>
+              <text class="list-row-desc">删除于 {{item.deletedDate}}</text>
+            </view>
+            <text class="list-act restore" catchtap="onRestore" data-id="{{item.id}}">恢复</text>
+            <text class="list-act delete" catchtap="onDeletePermanent" data-id="{{item.id}}">删除</text>
+          </view>
+          <view class="empty-state" wx:if="{{trashItems.length === 0}}">
+            <image class="empty-icon" src="/assets/trash.png" mode="aspectFit"></image>
+            <text class="empty-text">废纸篓是空的</text>
+          </view>
+        </view>
+
+        <view class="safe-area-bottom"></view>
+      </scroll-view>
+
+      <!-- 废纸篓底部清空 -->
+      <view class="trash-clear-bar" wx:if="{{currentNav === 'trash' && trashItems.length > 0}}">
+        <view class="clear-all-btn" bindtap="onClearTrash">清空废纸篓</view>
+      </view>
+    </block>
+  </view>
+
+  <!-- ==================== AI 对话面板 ==================== -->
+  <view class="ai-panel {{aiPanelVisible ? 'open' : ''}}" wx:if="{{currentNav === 'note-detail'}}">
+    <view class="ai-header">
+      <text class="ai-title">AI 助手</text>
+      <view class="ai-close" bindtap="onToggleAIPanel">✕</view>
+    </view>
+    <scroll-view class="ai-body" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="ai-msg">
+        <text class="ai-msg-text">你好！我是你的学习助手。我可以帮你：</text>
+      </view>
+      <view class="ai-quick">
+        <view class="ai-quick-btn" bindtap="onAIExplain">💡 解释此题</view>
+        <view class="ai-quick-btn" bindtap="onAISimilar">🔄 举一反三</view>
+        <view class="ai-quick-btn" bindtap="onAIExpand">📝 扩展笔记</view>
+        <view class="ai-quick-btn" bindtap="onAIQuiz">❓ 生成考题</view>
+      </view>
+    </scroll-view>
+    <view class="ai-input-wrap">
+      <input class="ai-input" placeholder="输入问题..." />
+      <view class="ai-send">发送</view>
+    </view>
+  </view>
+
+  <!-- ==================== 新建弹窗 ==================== -->
+  <view class="add-modal {{showAddMenu ? 'show' : ''}}" bindtap="onHideAddMenu">
+    <view class="add-panel glass-emphasized" catchtap="stopPropagation">
+      <text class="add-panel-title">新建</text>
+      <!-- 步骤1：选择类型 -->
+      <view class="add-types" wx:if="{{!addStep}}">
+        <view class="add-type" bindtap="onSelectAddType" data-type="note">
+          <text class="add-type-icon">📝</text>
+          <text class="add-type-label">新建笔记</text>
+        </view>
+        <view class="add-type" bindtap="onSelectAddType" data-type="mistake">
+          <text class="add-type-icon">❌</text>
+          <text class="add-type-label">添加错题</text>
+        </view>
+        <view class="add-type" bindtap="onSelectAddType" data-type="import">
+          <text class="add-type-icon">📥</text>
+          <text class="add-type-label">导入文件</text>
+        </view>
+      </view>
+      <!-- 步骤2：选择存储位置 -->
+      <view class="add-folders" wx:if="{{addStep === 1}}">
+        <text class="add-panel-subtitle">选择存储位置</text>
+        <view class="add-folder-item" wx:for="{{folders}}" wx:key="id" bindtap="onConfirmCreate" data-folder-id="{{item.id}}">
+          <image class="add-folder-icon" src="/assets/folder.png" mode="aspectFit"></image>
+          <text class="add-folder-name">{{item.name}}</text>
+        </view>
+        <view class="add-folder-item new" bindtap="onCreateInNewFolder">
+          <image class="add-folder-icon" src="/assets/add-folder.png" mode="aspectFit"></image>
+          <text class="add-folder-name">新建文件夹...</text>
+        </view>
+      </view>
+      <view class="add-cancel" bindtap="onHideAddMenu">取消</view>
+    </view>
+  </view>
+
+</view>

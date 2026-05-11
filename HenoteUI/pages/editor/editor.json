@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "topbar": "/components/topbar/topbar",
+    "icon": "/components/icon/icon"
+  },
+  "navigationBarTitleText": "编辑笔记"
+}

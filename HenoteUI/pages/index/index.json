@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "icon": "/components/icon/icon"
+  },
+  "navigationBarTitleText": "HEnote",
+  "navigationStyle": "custom",
+  "pageOrientation": "auto"
+}
